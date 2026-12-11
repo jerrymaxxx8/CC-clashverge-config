@@ -1,0 +1,13 @@
+.DS_Store
+*.local.yaml
+profiles.yaml
+clash-verge.yaml
+verge.yaml
+dns_config.yaml
+backups/
+logs/
+service-logs/
+proxy_providers/
+cache.db
+*.mmdb
+*.dat

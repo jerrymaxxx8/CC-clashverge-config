@@ -1,0 +1,36 @@
+# Clash Verge Rev runtime & GUI settings snapshot (sanitized).
+# Source: config.yaml + verge.yaml (no subscription URLs, credentials, or UI state).
+# Apply these in Clash Verge Rev Settings -> Clash Settings / TUN Settings.
+
+clash_core: verge-mihomo
+mode: rule
+ipv6: true
+mixed-port: 7897
+allow-lan: false
+unified-delay: true
+
+verge_switches:
+  enable_tun_mode: true
+  enable_system_proxy: false
+  auto_close_connection: true
+  enable_dns_settings: true
+  # Keep per-profile DNS override OFF for IPEqual so the subscription's base
+  # fake-ip-filter list is preserved before profile-script-equal.js and
+  # global-script.js run.
+  profile_dns_override_for_ipequal: false
+
+tun:
+  enable: true
+  device: utun1024
+  stack: gvisor
+  mtu: 1500
+  auto-route: true
+  auto-detect-interface: true
+  strict-route: false
+  dns-hijack:
+    - any:53
+  # Excluded CIDRs so EasyConnect campus VPN coexists with Clash Verge TUN
+  route-exclude-address:
+    - 202.117.80.11/32
+    - 2001:250:1004:805:202:117:80:11/128
+    - 10.0.0.0/8

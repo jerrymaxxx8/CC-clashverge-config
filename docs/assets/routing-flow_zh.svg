@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="440" viewBox="0 0 1000 440" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif">
+<defs>
+  <marker id="arrow-gray" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0 L10,5 L0,10 z" fill="#57606a"/>
+  </marker>
+  <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0 L10,5 L0,10 z" fill="#1a7f37"/>
+  </marker>
+  <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0 L10,5 L0,10 z" fill="#0969da"/>
+  </marker>
+</defs>
+
+<rect x="0.5" y="0.5" width="999" height="439" rx="12" fill="#ffffff" stroke="#d0d7de"/>
+<text x="500" y="38" text-anchor="middle" font-size="18.5" font-weight="600" fill="#1f2328">流量路由与 DNS 分流总览（Clash Verge Rev TUN + EasyConnect 共存）</text>
+
+<!-- Source -->
+<rect x="28" y="158" width="178" height="66" rx="8" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1.5"/>
+<text x="117" y="185" text-anchor="middle" font-size="14.5" font-weight="600" fill="#1f2328">本机应用与终端</text>
+<text x="117" y="206" text-anchor="middle" font-size="12" fill="#57606a">Claude Code / EasyConnect</text>
+
+<!-- Branch 1: EasyConnect bypass -->
+<path d="M206,175 L230,175 L230,109 L252,109" stroke="#1a7f37" stroke-width="1.7" fill="none" marker-end="url(#arrow-green)"/>
+<rect x="256" y="70" width="282" height="78" rx="8" fill="#dafbe1" stroke="#4ac26b" stroke-width="1.5"/>
+<text x="397" y="94" text-anchor="middle" font-size="14" font-weight="600" fill="#116329">TUN 排除网段 + fake-ip-filter</text>
+<text x="397" y="114" text-anchor="middle" font-size="11.8" fill="#24292f">202.117.80.11/32 · IPv6/128 · 10.0.0.0/8</text>
+<text x="397" y="132" text-anchor="middle" font-size="11.8" fill="#57606a">+.nwpu.edu.cn · vpn.nwpu.edu.cn</text>
+
+<line x1="538" y1="109" x2="596" y2="109" stroke="#1a7f37" stroke-width="1.7" marker-end="url(#arrow-green)"/>
+<rect x="600" y="70" width="372" height="78" rx="8" fill="#dafbe1" stroke="#4ac26b" stroke-width="1.5"/>
+<text x="786" y="102" text-anchor="middle" font-size="14.5" font-weight="600" fill="#116329">绕过 TUN → EasyConnect / 校园网直通</text>
+<text x="786" y="124" text-anchor="middle" font-size="12" fill="#57606a">返回真实 DNS、不抢内网路由，无需关闭 Clash</text>
+
+<!-- Branch 2: Clash Verge TUN -->
+<path d="M206,207 L230,207 L230,260 L252,260" stroke="#57606a" stroke-width="1.7" fill="none" marker-end="url(#arrow-gray)"/>
+<rect x="256" y="218" width="210" height="84" rx="8" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1.5"/>
+<text x="361" y="244" text-anchor="middle" font-size="14.5" font-weight="600" fill="#1f2328">Clash Verge TUN</text>
+<text x="361" y="265" text-anchor="middle" font-size="12" fill="#57606a">utun1024 · gVisor · 规则模式</text>
+<text x="361" y="284" text-anchor="middle" font-size="11.8" fill="#57606a">profile-script-equal.js</text>
+
+<!-- Rule outcomes -->
+<line x1="466" y1="260" x2="498" y2="260" stroke="#57606a" stroke-width="1.6"/>
+<line x1="498" y1="203" x2="498" y2="353" stroke="#57606a" stroke-width="1.6"/>
+
+<line x1="498" y1="203" x2="526" y2="203" stroke="#1a7f37" stroke-width="1.7" marker-end="url(#arrow-green)"/>
+<rect x="530" y="174" width="442" height="58" rx="8" fill="#dafbe1" stroke="#4ac26b" stroke-width="1.5"/>
+<text x="751" y="198" text-anchor="middle" font-size="14" font-weight="600" fill="#116329">1. 私网 &amp; 1,231 条白名单域名 → DIRECT</text>
+<text x="751" y="218" text-anchor="middle" font-size="11.8" fill="#57606a">GEOIP/GEOSITE private · pluwen-domains · DNS 走 223.5.5.5#DIRECT</text>
+
+<line x1="498" y1="278" x2="526" y2="278" stroke="#0969da" stroke-width="1.8" marker-end="url(#arrow-blue)"/>
+<rect x="530" y="246" width="442" height="64" rx="8" fill="#ddf4ff" stroke="#54aeff" stroke-width="1.5"/>
+<text x="751" y="271" text-anchor="middle" font-size="14" font-weight="600" fill="#0550ae">2. 其余所有已知域名 (DOMAIN-REGEX ^.+$) → IPEqual</text>
+<text x="751" y="292" text-anchor="middle" font-size="11.8" fill="#24292f">锁定唯一静态住宅节点 · DNS 走 1.1.1.1 / 8.8.8.8#IPEqual</text>
+
+<line x1="498" y1="353" x2="526" y2="353" stroke="#57606a" stroke-width="1.7" marker-end="url(#arrow-gray)"/>
+<rect x="530" y="324" width="442" height="58" rx="8" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1.5"/>
+<text x="751" y="348" text-anchor="middle" font-size="14" font-weight="600" fill="#1f2328">3. 纯 IP 访问 → 9,640 条中国 CIDR 直连，其余走 IPEqual</text>
+<text x="751" y="368" text-anchor="middle" font-size="11.8" fill="#57606a">loyalsoldier-cncidr (no-resolve) · 兜底 MATCH,IPEqual</text>
+
+<!-- Footer -->
+<text x="500" y="416" text-anchor="middle" font-size="12.2" fill="#57606a">核心防封保障：白名单外任何已知域名即使解析出国内 IP 也不直连；代理覆写已删除 5 个赠送娱乐节点与 DIRECT。</text>
+</svg>
